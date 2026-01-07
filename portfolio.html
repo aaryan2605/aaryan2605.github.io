@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Aaryan Bhojane | Software Engineer & Web Developer Portfolio">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaryan Bhojane | Portfolio</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#0f172a;
+  --primary:#6366f1;
+  --card:#f1f5f9;
+}
+.dark{
+  --bg:#020617;
+  --text:#e5e7eb;
+  --primary:#38bdf8;
+  --card:#020617;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:0.4s;
+}
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:14px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.85);
+  z-index:1000;
+}
+.dark nav{background:rgba(2,6,23,0.9);}
+nav h1{color:var(--primary);}
+nav button{
+  background:none;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  color:var(--text);
+}
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:110px 20px;
+}
+h2{text-align:center;margin-bottom:40px;}
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero h2{
+  font-size:clamp(2.5rem,6vw,4rem);
+}
+.hero span{color:var(--primary);}
+.cursor{
+  width:3px;
+  height:1em;
+  background:var(--primary);
+  display:inline-block;
+  animation:blink 1s infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+.hero p{margin-top:12px;font-size:1.1rem;}
+.about p{
+  max-width:720px;
+  margin:auto;
+  text-align:center;
+  font-size:1.05rem;
+}
+.skills{
+  max-width:700px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.skill{
+  background:var(--card);
+  padding:18px 20px;
+  border-radius:16px;
+}
+.skill-header{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+  font-weight:600;
+}
+.bar{
+  height:10px;
+  border-radius:10px;
+  background:#e5e7eb;
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  width:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#6366f1,#22d3ee,#34d399);
+  transition:width 1.2s ease;
+}
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.project{
+  background:var(--card);
+  padding:26px;
+  border-radius:20px;
+  transition:0.4s;
+}
+.project:hover{transform:translateY(-10px);}
+.project h3{color:var(--primary);}
+.education{
+  max-width:700px;
+  margin:auto;
+  text-align:center;
+}
+.edu-card{
+  background:var(--card);
+  padding:28px;
+  border-radius:18px;
+}
+.certs{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:26px;
+}
+.cert-link{
+  display:inline-block;
+  margin-top:10px;
+  color:#2563eb;
+  font-weight:600;
+  text-decoration:none;
+}
+.cert-link:hover{text-decoration:underline;}
+.contact p{text-align:center;margin:8px 0;}
+footer{text-align:center;padding:30px;opacity:0.7;}
+.contact-btns{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.btn{
+  padding:12px 26px;
+  border-radius:30px;
+  font-weight:600;
+  text-decoration:none;
+  color:white;
+  transition:0.3s ease;
+}
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+.btn.email{background:linear-gradient(135deg,#ef4444,#f97316);}
+.btn.github{background:linear-gradient(135deg,#111827,#374151);}
+.btn.linkedin{background:linear-gradient(135deg,#0a66c2,#38bdf8);}
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.9s;
+}
+.reveal.active{
+  opacity:1;
+  transform:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>Aaryan</h1>
+  <button onclick="toggleDark()">🌙</button>
+</nav>
+
+<section class="hero">
+  <h2>Hi, I'm <span id="type"></span><span class="cursor"></span></h2>
+  <p>3rd Year Electronics and Computer Science Student | Software Engineer | Web Developer</p>
+</section>
+
+<section class="about reveal">
+  <h2>About Me</h2>
+  <p>
+    Passionate Software Engineer and Web Developer focused on building scalable applications
+    and modern web experiences. I have worked on multiple projects in web development
+    and programming using different technologies.
+  </p>
+  <p>
+    I am continuously learning and improving my skills in full-stack development,
+    data structures, and real-world application design. My goal is to work in a challenging
+    environment where I can grow and build impactful software solutions.
+  </p>
+</section>
+
+<section class="reveal">
+  <h2>My Skills</h2>
+  <div class="skills">
+    <div class="skill"><div class="skill-header"><span>HTML</span><span>90%</span></div><div class="bar"><div class="fill" data-width="90%"></div></div></div>
+    <div class="skill"><div class="skill-header"><span>CSS</span><span>85%</span></div><div class="bar"><div class="fill" data-width="85%"></div></div></div>
+    <div class="skill"><div class="skill-header"><span>JavaScript</span><span>75%</span></div><div class="bar"><div class="fill" data-width="75%"></div></div></div>
+    <div class="skill"><div class="skill-header"><span>Python</span><span>80%</span></div><div class="bar"><div class="fill" data-width="80%"></div></div></div>
+    <div class="skill"><div class="skill-header"><span>C</span><span>70%</span></div><div class="bar"><div class="fill" data-width="70%"></div></div></div>
+    <div class="skill"><div class="skill-header"><span>C++</span><span>80%</span></div><div class="bar"><div class="fill" data-width="80%"></div></div></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>My Projects</h2>
+  <div class="projects">
+    <div class="project"><h3>Movie Recommender System</h3><p>AI-based recommendation engine.</p><a href="./movierecommender.jpg" class="cert-link">View Project</a></div>
+    <div class="project"><h3>Internet Speed Test</h3><p>Real-time network speed measurement.</p><a href="./internetspeedtest.jpg" class="cert-link">View Project</a></div>
+    <div class="project"><h3>Disease Symptom Checker</h3><p>Health diagnosis using symptoms.</p><a href="./diseasesymptomchecker.jpg" class="cert-link">View Project</a></div>
+    <div class="project"><h3>Restaurant Finder</h3><p>Find nearby restaurants with ratings.</p><a href="./restaurant-finder.jpg" class="cert-link">View Project</a></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>My Educational Qualifications</h2>
+  <div class="education">
+    <div class="edu-card">
+      <h3>B.Tech (ECS)</h3>
+      <p>Shah & Anchor Kutchhi Engineering College</p>
+      <p>2023 – 2027 | Pursuing</p>
+      <p>Overall CGPA: 8.33 | Current CGPA: 9.09</p>
+    </div>
+    <div class="edu-card">
+      <h3>HSC</h3>
+      <p>DG Ruparel College of Commerce, Science & Arts</p>
+      <p>2021 – 2023</p>
+      <p>61.50%</p>
+    </div>
+    <div class="edu-card">
+      <h3>SSC</h3>
+      <p>DJ Doshi Gurukul English Medium High School</p>
+      <p>2021</p>
+      <p>81.40%</p>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>My Certifications & Courses</h2>
+  <div class="certs">
+    <div class="cert"><h4>Infosys Springboard Python</h4><a href="https://drive.google.com/file/d/1VcSKnXP3JS6s_qejoMRdx34tsvSbZ1Oa/view" class="cert-link">Certificate</a></div>
+    <div class="cert"><h4>Spoken Tutorial Python</h4><a href="https://drive.google.com/file/d/1VyokHOJL1ltTLTeQT5eABVTMzj2h2RA5/view" class="cert-link">Certificate</a></div>
+    <div class="cert"><h4>Infosys Springboard Software Engineering</h4><a href="https://drive.google.com/file/d/1R1MdyiThAYMX8dX6uVibYUt7J2x9m6yL/view" class="cert-link">Certificate</a></div>
+    <div class="cert"><h4>Cisco Linux Essentials</h4><a href="https://drive.google.com/file/d/1EdwJnPF6AR0KN9RlAbH8qlUbfqPy-D5F/view" class="cert-link">Certificate</a></div>
+    <div class="cert"><h4>Spoken Tutorial CSS</h4><a href="https://drive.google.com/file/d/16lD9zNKPXKfLErQ1sXgo6Fn1kdJD0UvQ/view" class="cert-link">Certificate</a></div>
+    <div class="cert"><h4>Google Android Developer Virtual Internship</h4><a href="https://drive.google.com/file/d/1Ib2veX30qMlsnvn0jLB9Wvc1aonWXGc6/view" class="cert-link">Certificate</a></div>
+  </div>
+</section>
+
+<section class="contact reveal">
+  <h2>Contact</h2>
+  <p>Email: aaryan.bhojane18467@sakec.ac.in</p>
+  <p>GitHub: github.com/aaryan2605</p>
+  <p>LinkedIn: linkedin.com/in/aryan-bhojane-420b25316</p>
+</section>
+
+<section class="contact reveal">
+  <div class="contact-btns">
+    <a href="mailto:aaryan.bhojane18467@sakec.ac.in" class="btn email">📧 Email</a>
+    <a href="https://github.com/aaryan2605" class="btn github">💻 GitHub</a>
+    <a href="https://www.linkedin.com/in/aryan-bhojane-420b25316/" class="btn linkedin">🔗 LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2026 Aaryan Bhojane</footer>
+
+<script>
+function toggleDark(){document.body.classList.toggle("dark");}
+const text="Aaryan Bhojane";
+let i=0;
+function typeEffect(){
+  if(i<text.length){
+    document.getElementById("type").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeEffect,90);
+  }
+}
+typeEffect();
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+  reveals.forEach(r=>{
+    if(r.getBoundingClientRect().top < window.innerHeight-120){
+      r.classList.add("active");
+      r.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.width);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
